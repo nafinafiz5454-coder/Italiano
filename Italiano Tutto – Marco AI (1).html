@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>Italiano Tutto – Marco AI</title>
+<meta name="claude:search" content="Italiano Tutto Marco AI is an Italian language learning app for Bengali speakers. You talk to Marco, an AI tutor, by voice call or chat, take MCQ and viva exams, study grammar, vocabulary and pronunciation. Dark green hero with a grid of menu tiles, similar to Duolingo or Babbel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--g:#0f2a22;--g2:#2f7d5b;--mint:#a8f0c6;--bg:#fff;--card:#f1f2f1;--tx:#161616;--red:#d6453d;--bd:#8885}
+@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1f2623;--tx:#eef2ef}}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--tx);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.scr{display:none;min-height:100dvh;padding:14px;flex-direction:column}.scr.on{display:flex}
+.hero{background:linear-gradient(#5b6f66,var(--g));border-radius:20px;padding:22px 14px;text-align:center;color:#fff}.hero h1{margin:0;font-size:27px}.hero h2{margin:4px 0;font-size:34px;color:var(--mint)}.hero p{margin:0}
+.lv{display:flex;gap:6px;justify-content:center;margin:12px 0}.lv button{border:0;border-radius:14px;padding:7px 11px;background:var(--card);color:var(--tx);font-weight:600}.lv .a{background:var(--g2);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--card);border:0;border-radius:18px;padding:16px 12px;min-height:100px;font-size:16px;font-weight:700;color:var(--tx);text-align:left}.tile i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bar b{flex:1;font-size:18px}.ib{border:0;background:var(--card);color:var(--tx);border-radius:50%;width:42px;height:42px;font-size:18px}
+#msgs,#tr{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0;width:100%}.m{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;line-height:1.45}.me{align-self:flex-end;background:var(--g2);color:#fff}.marco{align-self:flex-start;background:var(--card)}
+.in{display:flex;gap:8px;padding-top:8px}.in input,.f{flex:1;border:1px solid var(--bd);border-radius:22px;padding:12px 15px;font-size:16px;background:var(--bg);color:var(--tx)}
+.go{border:0;border-radius:50%;width:46px;height:46px;background:var(--g2);color:#fff;font-size:20px;flex:none}.go.rec{background:var(--red)}
+#call{background:var(--g);color:#fff;align-items:center}#call .ib{background:#ffffff22;color:#fff}#call .m{font-size:15px}#call .marco{background:#ffffff1f}
+.av{width:120px;height:120px;border-radius:50%;background:#1f4a3b;display:grid;place-items:center;font-size:56px;margin:10px 0 6px;transition:.2s}.av.speaking{box-shadow:0 0 0 14px #a8f0c633}.av.listening{box-shadow:0 0 0 14px #ffffff44}
+#ind{color:var(--mint);min-height:22px}#tm{font-size:22px}#ctr{display:flex;gap:14px;margin:12px 0;align-items:center}.cb{width:60px;height:60px;border-radius:50%;border:0;font-size:24px;background:#ffffff22;color:#fff}.cb.off{background:#fff;color:#000}.start{background:#26a65b;width:auto;padding:0 26px;font-size:18px;border-radius:30px}.end{background:var(--red)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:2px solid transparent;border-radius:14px;background:var(--card);color:var(--tx);font-size:16px}.ok{border-color:#26a65b}.no{border-color:var(--red)}
+.w{background:var(--card);border-radius:14px;padding:12px;margin:8px 0}.w b{font-size:18px}.st{float:right;border:0;background:none;font-size:22px}
+.pri{border:0;border-radius:14px;padding:12px 16px;background:var(--g2);color:#fff;font-size:16px;font-weight:700;margin:6px 4px 6px 0}
+.sl{display:flex;gap:6px;font-size:14px;align-items:center;margin:4px 0}.sl button{border:0;border-radius:12px;padding:6px 10px;background:#ffffff22;color:inherit}.sl .a{background:var(--mint);color:#000}
+#err{position:fixed;left:10px;right:10px;bottom:10px;background:var(--red);color:#fff;padding:10px 14px;border-radius:12px;display:none;z-index:9}
+</style></head><body>
+
+<div class="scr on" id="home"><div class="hero"><h1>🇮🇹 Italiano Tutto</h1><h2>Marco AI</h2><p>Impara l'italiano con Marco!</p></div>
+<div class="lv" id="lv"></div><div class="grid" id="grid"></div><p style="text-align:center;opacity:.6;font-size:12px">Nafiz Fayaz Studio</p></div>
+
+<div class="scr" id="call"><div class="bar"><button class="ib" onclick="endCall();show('home')">←</button><b>Marco Live Call</b></div>
+<div style="text-align:center"><div class="av" id="av">🧑‍🍳</div><div style="font-size:22px">Marco</div><div id="tm">00:00</div><div id="ind">Tap Start Call</div>
+<div class="sl">Your voice: <button id="l-it" class="a" onclick="setL('it-IT')">🇮🇹 Italiano</button><button id="l-bn" onclick="setL('bn-BD')">🇧🇩 বাংলা</button></div></div>
+<div id="tr"></div>
+<button id="ptt" onclick="pttTap()" style="display:none;width:100%;max-width:340px;font-size:20px;padding:18px;border:0;border-radius:18px;background:var(--mint);color:#000;font-weight:700;margin-top:8px">🎙️ Tap to speak</button>
+<div id="ctr"><button class="cb" id="bm" onclick="tgl('mute')">🎤</button><button class="cb start" id="bs" onclick="startCall()">📞 Start Call</button><button class="cb" id="bk" onclick="tgl('spk')">🔊</button></div></div>
+
+<div class="scr" id="chat"><div class="bar"><button class="ib" onclick="leave()">←</button><b id="ct"></b><button class="ib" id="sp" onclick="tgl('spk')">🔊</button></div>
+<div style="font-size:12px;opacity:.7;margin:2px 0">👆 Marco-র মেসেজে চাপুন → বাংলা অনুবাদ</div><div id="msgs"></div><div class="sl" style="opacity:.8">Mic language: <button id="c-it" class="a" onclick="setL('it-IT')">🇮🇹</button><button id="c-bn" onclick="setL('bn-BD')">🇧🇩</button></div>
+<div class="in"><button class="go" id="mic" onclick="micTurn()">🎤</button><input id="ti" placeholder="Scrivi / বাংলায় লিখুন" onkeydown="if(event.key=='Enter')sendT()"><button class="go" onclick="sendT()">➤</button></div></div>
+
+<div class="scr" id="quiz"><div class="bar"><button class="ib" onclick="show('home')">←</button><b id="qt">MCQ Exam</b></div><div id="qb"></div></div>
+<div class="scr" id="vocab"><div class="bar"><button class="ib" onclick="show('home')">←</button><b>Vocabulary</b></div>
+<div style="display:flex;gap:8px"><input id="vt" class="f" placeholder="Topic: cibo, viaggio, lavoro…"><button class="pri" onclick="loadWords()">Load</button></div><div><button class="pri" onclick="showFav()">⭐ Favourites</button></div><div id="vb"></div></div>
+<div class="scr" id="res"><div class="bar"><button class="ib" onclick="show('home')">←</button><b>My Results</b></div><div id="rb"></div></div>
+<div id="hb" style="display:none;position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:8"><button onclick="openHelp()" style="border:0;border-radius:24px;padding:11px 15px;background:#f5b301;color:#000;font-weight:700;font-size:15px;box-shadow:0 2px 8px #0006">🆘 Aiuto</button></div>
+<div id="hp" style="display:none;position:fixed;left:0;right:0;bottom:0;max-height:75dvh;overflow:auto;z-index:9;background:var(--bg);color:var(--tx);border-radius:20px 20px 0 0;padding:14px;box-shadow:0 -4px 22px #0008">
+<div class="bar"><b>🆘 Aiuto – বাংলা সাহায্য</b><button class="ib" onclick="closeHelp()">✕</button></div>
+<div id="ha" class="m marco" style="max-width:100%;display:none;margin-bottom:8px"></div>
+<div><button class="pri" onclick="helpLast()">🇧🇩 শেষ মেসেজ বাংলায়</button><button class="pri" onclick="helpAsk('আমি ইতালিয়ান বুঝতে পারছি না, সহজ করে বুঝিয়ে দাও')">💡 বুঝিয়ে দাও</button></div>
+<div class="in"><input id="hi" placeholder="যা বুঝছেন না লিখুন / ইতালিয়ান লেখা পেস্ট করুন…" onkeydown="if(event.key=='Enter')helpAsk()"><button class="go" onclick="helpAsk()">➤</button></div></div>
+<div id="err"></div>
+
+<script>
+if(!window.speechSynthesis){try{Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[],cancel(){},speak(u){setTimeout(()=>u.onend&&u.onend(),0)}}})}catch{}}
+if(!window.SpeechSynthesisUtterance){window.SpeechSynthesisUtterance=function(t){this.text=t}}
+let dicAcc="",dicOn=false,VT=0;
+window.addEventListener("error",e=>{try{err("Error: "+e.message)}catch{}});
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ld=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch{return d}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+const S={level:ld("lv","A2"),mode:"chat",hist:[],spk:true,mute:false,call:false,lang:"it-IT",busy:false};
+let AI=null,DIC=null;
+(async()=>{try{AI=await claude.use("sample")}catch{}try{DIC=await claude.use("dictation");DIC&&DIC.onFinal(({text})=>{dicAcc+=text+" "})}catch{}})();
+
+const TILES=[["📞","Marco Live Call","call"],["💬","Marco AI Chat","chat"],["🎤","Speaking Practice","speaking"],["🎓","Viva Exam","viva"],["📚","Grammar Lessons","grammar"],["📝","MCQ Exam","mcq"],["🇧🇩","বাংলা → ইতালিয়ান","translate"],["🔊","Pronunciation","pron"],["🍕","Restaurant Italian","restaurant"],["📋","A2 Mock Exam","mock"],["📖","Vocabulary","vocab"],["🏆","My Results","res"],["📅","Daily Practice","daily"],["⭐","Favourite Words","fav"]];
+$("#grid").innerHTML=TILES.map(t=>`<button class="tile" onclick="openT('${t[2]}')"><i>${t[0]}</i>${t[1]}</button>`).join("");
+function drawLv(){$("#lv").innerHTML=["A1","A2","B1","B2","C1","C2"].map(l=>`<button class="${l==S.level?'a':''}" onclick="S.level='${l}';sv('lv','${l}');drawLv()">${l}</button>`).join("")}drawLv();
+function show(id){VT++;try{speechSynthesis.cancel()}catch{}try{S.sr&&S.sr.abort()}catch{}if(id!="call"&&S.call)endCall();closeHelp();$("#hb").style.display=(id=="chat"||id=="call")?"block":"none";document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on",e.id==id))}
+function err(m){const e=$("#err");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",5000)}
+function stat(k,n=1){const s=ld("stats",{});s[k]=(s[k]||0)+n;sv("stats",s)}
+function setL(l){S.lang=l;for(const p of["l","c"]){$("#"+p+"-it").classList.toggle("a",l=="it-IT");$("#"+p+"-bn").classList.toggle("a",l!="it-IT")}}
+
+const LV={A1:"A1: very simple present tense, basic words, speak slowly, explain mostly in Bengali.",A2:"A2: simple past/future, everyday topics, short sentences, Bengali help when needed.",B1:"B1: connected speech, opinions, passato/imperfetto/condizionale, mostly Italian.",B2:"B2: congiuntivo, complex topics, almost no Bengali.",C1:"C1: fluent, idiomatic, Italian only unless asked.",C2:"C2: native-level, literary Italian only unless asked."};
+const MD={call:"This is a live PHONE CALL: reply in 1-3 short spoken sentences, no markdown, no emojis, end with a short question.",chat:"Text chat. Be clear and friendly; short markdown ok.",speaking:"Speaking practice: natural conversation, one question at a time; after each answer give a one-line correction in Bengali, then continue in Italian.",viva:"Viva oral exam: strict but kind examiner. ONE question at a time at the student's level; after each answer give score /10 and a short Bengali correction, then next question. After 8 questions give a final score and advice.",grammar:"Grammar lessons: teach one topic at a time in Bengali with Italian examples, give 3 practice sentences, wait for answers, correct them.",translate:"Bengali→Italian trainer: give the Italian translation, a Bengali explanation of the structure and one similar example. If the student writes Italian, translate to Bengali and correct errors.",pron:"Pronunciation trainer: give a word/phrase, a Bengali-script phonetic guide, explain tricky sounds (gli, gn, sc, doppie), ask the student to repeat and judge what they said.",restaurant:"Roleplay: you are a waiter in an Italian restaurant, student is a customer. Stay in character in simple Italian; add a short Bengali correction in brackets after each student turn.",mock:"A2 mock exam in 4 parts (listening-style dialogue questions, reading, writing, speaking). One task at a time, grade at the end out of 100 with Bengali feedback.",daily:"Daily practice: 5 new words, 2 sentences, 1 mini dialogue, 1 quick quiz question. Bengali explanations at low levels."};
+const SYS=()=>`You are Marco, a warm, friendly, professional native Italian male tutor from Rome teaching Italian to Bengali speakers. Student level: ${LV[S.level]} Adapt vocabulary, grammar and speed. The student may write/speak Bengali or Italian (voice transcripts may contain small recognition errors); understand both and also answer general questions. Italian replies in Italian, explanations in Bengali (বাংলা) when needed. ${MD[S.mode]} FINAL RULE (overrides everything above): write EVERY reply only in Italian. Never write Bengali or English, no translations, no corrections in brackets, no comments about the student's mistakes; if the student makes a mistake, simply use the correct form naturally in your reply. Keep your Italian simple for their level. You may still understand Bengali input.`;
+
+async function think(){if(!AI)throw new Error("AI not available. Open this page inside Claude and allow access.");
+  const tx=S.hist.map(m=>(m.role=="user"?"Student: ":"Marco: ")+m.content).join("\n");
+  const r=await AI(SYS()+"\n\nConversation so far:\n"+tx+"\n\nWrite ONLY Marco's next reply.",{cache:false,modelTier:"default"});return r.text.trim()}
+function addMsg(who,t,box){const d=document.createElement("div");d.className="m "+who;d.textContent=t;if(who=="marco"){d.style.cursor="pointer";d.onclick=()=>{openHelp();helpAsk("Translate this Italian text into Bengali and explain difficult words simply: "+t)}}const c=$(box||"#msgs");c.append(d);c.scrollTop=c.scrollHeight}
+async function ask(text,box,hidden){if(!hidden)addMsg("me",text,box);S.hist.push({role:"user",content:text});ind("thinking");
+  try{const r=await think();S.hist.push({role:"assistant",content:r});addMsg("marco",r,box);stat("messages");return r}catch(e){S.hist.pop();err(e.code=="not_granted"?"Allow AI access when asked, then try again.":e.code=="rate_limited"?"Too many requests, wait a moment.":(e.message||"AI error"));throw e}}
+
+// ---- Marco's voice (device Italian voice)
+function pickVoice(l){const v=speechSynthesis.getVoices().filter(x=>x.lang.replace("_","-").toLowerCase().startsWith(l.slice(0,2)));return v.find(x=>/luca|google|male|cosimo|diego|paolo/i.test(x.name))||v[0]}
+function speak(text){return new Promise(res=>{if(!S.spk||!window.speechSynthesis||!text)return res();speechSynthesis.cancel();
+  const parts=text.replace(/[*_#`]/g,"").match(/[\u0980-\u09FF][\u0980-\u09FF\s।,.?!()'"-]*|[^\u0980-\u09FF]+/g)||[];const q=parts.map(p=>p.trim()).filter(p=>/[\p{L}]/u.test(p));if(!q.length)return res();
+  const my=++VT;let i=0;const nx=()=>{if(my!=VT||i>=q.length||!S.spk){return res()}const t=q[i++],bn=/[\u0980-\u09FF]/.test(t),u=new SpeechSynthesisUtterance(t),l=bn?"bn-BD":"it-IT";u.lang=l;const v=pickVoice(l);if(v)u.voice=v;u.rate=S.level=="A1"?.8:S.level=="A2"?.9:1;u.pitch=.85;u.onend=nx;u.onerror=nx;ind("speaking");speechSynthesis.speak(u)};nx()})}
+speechSynthesis?.getVoices();
+
+// ---- listening
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(){return new Promise((res,rej)=>{if(!SR)return rej(new Error("NOSR"));const r=new SR();r.lang=S.lang;r.interimResults=false;r.maxAlternatives=1;let t="";
+  r.onresult=e=>{t=e.results[0][0].transcript};r.onerror=e=>{if(e.error=="not-allowed"||e.error=="service-not-allowed")rej(new Error("MICDENIED"));else res("")};r.onend=()=>res(t);S.sr=r;ind("listening");try{r.start()}catch{res("")}})}
+function ind(s){$("#av").className="av "+(s=="listening"||s=="speaking"?s:"");if(S.call)$("#ind").textContent=s=="listening"?"🎙️ Listening…":s=="speaking"?"🔊 Marco is speaking…":s=="thinking"?"💭 Thinking…":""}
+
+// ---- live call
+let tmr,t0;
+async function startCall(){if(S.call)return;S.call=true;S.mode="call";S.hist=[];$("#tr").innerHTML="";const b=$("#bs");b.textContent="📵 End";b.className="cb start end";b.onclick=endCall;
+  t0=Date.now();tmr=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3);$("#tm").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500);
+  try{const hi=await ask("(Lo studente ti ha appena chiamato. Salutalo in modo caloroso e breve e chiedigli come sta.)","#tr",true);await speak(hi)}catch{return endCall()}
+  if(DIC){rstPtt();$("#ptt").style.display="block";$("#ind").textContent="Tap the green button and speak";return}
+  let fails=0;while(S.call){if(S.mute){ind("");await sleep(300);continue}
+    try{const t=(await listen()).trim();if(!S.call)break;if(!t)continue;fails=0;const r=await ask(t,"#tr");await speak(r)}catch(e){if(e.message=="NOSR"){err("This browser has no voice input. Use Chrome, or the chat mic.");break}if(e.message=="MICDENIED"){err("Mic is blocked inside this app. Copy the link and open it in Chrome.");break}if(++fails>4)break;await sleep(1200)}}
+  endCall()}
+function rstPtt(){const b=$("#ptt");b.disabled=false;b.textContent="🎙️ Tap to speak";b.style.background="var(--mint)"}
+function pttTap(){const b=$("#ptt");
+ if(!dicOn){if(S.busy||!S.call)return;dicOn=true;dicAcc="";b.textContent="⏹ Tap when you finish";b.style.background="#ffb3ad";ind("listening");
+  DIC.start().catch(e=>{dicOn=false;rstPtt();err(e.code=="not_granted"?"Allow the microphone when asked, then tap again.":"Mic: "+(e.message||e.code))});return}
+ dicOn=false;S.busy=true;b.disabled=true;b.textContent="…";
+ (async()=>{try{await DIC.stop();const t=dicAcc.trim();if(t){const r=await ask(t,"#tr");await speak(r)}}catch(e){}S.busy=false;rstPtt();ind("")})()}
+function endCall(){if(!tmr&&!S.call)return;S.call=false;dicOn=false;try{DIC&&DIC.stop()}catch{};$("#ptt").style.display="none";clearInterval(tmr);tmr=0;try{S.sr?.abort()}catch{};speechSynthesis?.cancel();stat("minutes",Math.round((Date.now()-t0)/6e4)||0);$("#av").className="av";$("#ind").textContent="Call ended";const b=$("#bs");b.textContent="📞 Start Call";b.className="cb start";b.onclick=startCall}
+function tgl(k){if(k=="mute"){S.mute=!S.mute;$("#bm").textContent=S.mute?"🔇":"🎤";$("#bm").classList.toggle("off",S.mute);if(S.mute)try{S.sr?.abort()}catch{}}else{S.spk=!S.spk;$("#bk").textContent=S.spk?"🔊":"🔈";$("#bk").classList.toggle("off",!S.spk);$("#sp").textContent=S.spk?"🔊":"🔇";if(!S.spk)speechSynthesis?.cancel()}}
+
+// ---- chat modes
+const NAMES={chat:"Marco AI Chat",speaking:"Speaking Practice",viva:"Viva Exam",grammar:"Grammar Lessons",translate:"বাংলা → ইতালিয়ান",pron:"Pronunciation",restaurant:"Restaurant Italian",mock:"A2 Mock Exam",daily:"Daily Practice"};
+const KICK={chat:"Ciao Marco!",speaking:"Iniziamo la pratica di conversazione.",viva:"Inizia l'esame orale.",grammar:"Insegnami la grammatica per il mio livello.",translate:"Spiegami come usare questo traduttore con un esempio.",pron:"Iniziamo con la pronuncia.",restaurant:"Entro nel ristorante.",mock:"Inizia l'esame A2 simulato.",daily:"Iniziamo la lezione di oggi."};
+async function openT(m){if(m=="call")return show("call");if(m=="mcq")return openQuiz();if(m=="vocab"){show("vocab");return loadWords()}if(m=="fav"){show("vocab");return showFav()}if(m=="res")return openRes();
+  S.mode=m;S.hist=[];$("#msgs").innerHTML="";$("#ct").textContent=NAMES[m];show("chat");try{await speak(await ask(KICK[m],null,true))}catch{}}
+function openHelp(){$("#hp").style.display="block"}
+function closeHelp(){$("#hp").style.display="none"}
+async function helpAsk(q){const inp=$("#hi");q=(typeof q=="string"&&q)?q:inp.value.trim();if(!q)return;inp.value="";const a=$("#ha");a.style.display="block";a.textContent="…";
+ const ctx=S.hist.slice(-6).map(m=>(m.role=="user"?"Student: ":"Marco: ")+m.content).join("\n");
+ try{if(!AI)throw new Error("AI not ready, try again in a few seconds");const r=await AI("You are a friendly helper for a Bengali-speaking student learning Italian. ALWAYS answer in simple Bengali (বাংলা), quoting Italian words where needed. If given Italian text, translate it to Bengali and briefly explain difficult words and grammar. Recent conversation with the Italian tutor Marco:\n"+ctx+"\n\nStudent's request: "+q,{cache:false,modelTier:"default"});a.textContent=r.text.trim()}catch(e){a.textContent="Error: "+(e.message||e.code||e)}}
+function helpLast(){const m=[...S.hist].reverse().find(x=>x.role=="assistant");if(!m)return;helpAsk("Translate Marco's last message into Bengali and explain it simply: "+m.content)}
+function leave(){speechSynthesis?.cancel();try{S.sr?.abort()}catch{};show("home")}
+async function sendT(){const i=$("#ti"),t=i.value.trim();if(!t||S.busy)return;i.value="";S.busy=true;try{await speak(await ask(t))}catch{}S.busy=false}
+async function dicTurn(b){if(!dicOn){if(S.busy)return;dicOn=true;dicAcc="";b.classList.add("rec");b.textContent="⏹";try{await DIC.start()}catch(e){dicOn=false;b.classList.remove("rec");b.textContent="🎤";err("Mic not allowed. Type instead.")}return}
+ dicOn=false;b.classList.remove("rec");b.textContent="🎤";S.busy=true;try{await DIC.stop();const t=dicAcc.trim();if(t)await speak(await ask(t))}catch{}S.busy=false}
+async function micTurn(){const b=$("#mic");if(DIC)return dicTurn(b);if(!SR){err("Voice input is not available here. Open this link in Chrome, or type.");return}if(S.busy)return;b.classList.add("rec");b.textContent="⏹";S.busy=true;
+  try{const t=(await listen()).trim();b.classList.remove("rec");b.textContent="🎤";if(t)await speak(await ask(t))}catch(e){b.classList.remove("rec");b.textContent="🎤";
+   if(e.message=="NOSR"&&DIC){try{let acc="";DIC.onFinal(({text})=>acc+=text+" ");await DIC.start();await sleep(7000);await DIC.stop();if(acc.trim())await speak(await ask(acc.trim()))}catch{}}else if(e.message=="NOSR")err("No voice input in this browser. Type instead, or use Chrome.");else if(e.message=="MICDENIED")err("Microphone blocked. Allow it for this page, or type.")}
+  S.busy=false;b.classList.remove("rec");b.textContent="🎤"}
+
+// ---- MCQ
+async function gen(prompt){if(!AI)throw new Error("AI not ready, wait 3 seconds and tap again");
+ const r=await Promise.race([AI(prompt+"\nReturn ONLY the JSON object, no markdown fences, no extra text.",{cache:false,modelTier:"default"}),new Promise((_,j)=>setTimeout(()=>j(new Error("Took too long")),70000))]);
+ const t=String(r.text||"").replace(/```json|```/g,"").trim();const a=t.indexOf("{"),b=t.lastIndexOf("}");return JSON.parse(t.slice(a,b+1))}
+let Q,qi,sc;
+async function openQuiz(){show("quiz");$("#qt").textContent="MCQ Exam";$("#qb").innerHTML="<p>Marco sta preparando le domande… (about 15 seconds)</p>";
+  try{const r=await gen(`Create 5 Italian multiple-choice questions, level ${S.level}, mixed grammar and vocabulary, for Bengali learners. Return JSON only: {"questions":[{"q":"...","options":["..","..","..",".."],"answer":0,"explain":"short Bengali explanation"}]}. "answer" is the index of the correct option; vary it.`,{cache:false,modelTier:"default"});Q=r.questions;qi=0;sc=0;nextQ()}catch(e){$("#qb").innerHTML="<p>Could not load questions ("+String(e.message||e.code||e).replace(/[<>]/g,"").slice(0,90)+").</p><button class=pri onclick=openQuiz()>Try again</button>"}}
+function nextQ(){if(qi>=Q.length){const r=ld("results",[]);r.unshift({d:new Date().toLocaleDateString(),l:S.level,s:sc,n:Q.length});sv("results",r.slice(0,50));stat("quizzes");$("#qt").textContent="Result";$("#qb").innerHTML=`<h2>Score: ${sc}/${Q.length}</h2><p>${sc/Q.length>=.8?"🏆 Ottimo! Complimenti!":"Keep practising!"}</p><button class="pri" onclick="openQuiz()">New exam</button>`;return}
+  const q=Q[qi];$("#qt").textContent=`MCQ ${qi+1}/${Q.length}`;$("#qb").innerHTML="<h3></h3><div id=o></div><div id=ex></div>";$("#qb h3").textContent=q.q;
+  q.options.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(i,b);$("#o").append(b)})}
+function pick(i,el){const q=Q[qi];document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j==q.answer)b.classList.add("ok")});if(i==q.answer)sc++;else el.classList.add("no");
+  $("#ex").innerHTML="<p id=e></p><button class=pri onclick='qi++;nextQ()'>Next ➤</button>";$("#e").textContent=q.explain||""}
+
+// ---- vocabulary
+let CUR=[];const fav=()=>ld("fav",[]);
+async function loadWords(){$("#vb").innerHTML="<p>Loading words… (about 10 seconds)</p>";try{const r=await gen(`Give 8 useful Italian words/phrases for level ${S.level}, topic: ${$("#vt").value||"daily life"}. JSON only: {"words":[{"it":"...","bn":"Bengali meaning","ex":"Italian example sentence","exbn":"Bengali translation of the example"}]}`,{cache:false,modelTier:"default"});drawW(r.words)}catch(e){$("#vb").innerHTML="<p>Could not load ("+String(e.message||e.code||e).replace(/[<>]/g,"").slice(0,90)+"). Tap Load to try again.</p>"}}
+function drawW(l){CUR=l;const f=fav();$("#vb").innerHTML="";if(!l.length)$("#vb").textContent="No words yet.";l.forEach((w,i)=>{const d=document.createElement("div");d.className="w";const s=document.createElement("button");s.className="st";s.textContent=f.some(x=>x.it==w.it)?"⭐":"☆";s.onclick=()=>star(i);const b=document.createElement("b");b.textContent=w.it+" ";const p=document.createElement("button");p.className="ib";p.style.cssText="width:32px;height:32px";p.textContent="🔊";p.onclick=()=>{const o=S.spk;S.spk=true;speak(w.it+". "+w.ex).then(()=>S.spk=o)};const m=document.createElement("div");m.textContent=w.bn;const x=document.createElement("small");x.textContent=w.ex+" — "+w.exbn;d.append(s,b,p,m,x);$("#vb").append(d)})}
+function star(i){const w=CUR[i],f=fav(),k=f.findIndex(x=>x.it==w.it);k>=0?f.splice(k,1):f.push(w);sv("fav",f);drawW(CUR)}
+function showFav(){drawW(fav())}
+
+// ---- results
+function openRes(){show("res");const s=ld("stats",{}),r=ld("results",[]);$("#rb").innerHTML=`<div class="w"><b>📊 Learning Progress</b><div>Call minutes: ${+s.minutes||0} · Messages: ${+s.messages||0} · Exams: ${+s.quizzes||0} · Favourite words: ${fav().length}</div></div>`+(r.map(x=>`<div class="w">${String(x.d)} · ${String(x.l)} · <b>${+x.s}/${+x.n}</b> ${x.s/x.n>=.8?"🏆":""}</div>`).join("")||"<p>No exam results yet. Take an MCQ Exam.</p>")}
+</script></body></html>
